@@ -5,9 +5,8 @@ import { getTotalPages, getNextPage, getPrevPage, clampPage } from "../helpers/p
 
 export const PAGE_SIZE = 10;
 
-export const useQuestions = (filters, debounceSearch) => {
+export const useQuestions = (filters, debounceSearch, page, setPage) => {
   const [questions, setQuestions] = useState([]);
-  const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -15,18 +14,8 @@ export const useQuestions = (filters, debounceSearch) => {
 
   const { spec, skills, complexity, rate } = filters;
 
-  const filtersKey = JSON.stringify([spec, skills, complexity, rate, debounceSearch]);
-
-  const [prevFiltersKey, setPrevFiltersKey] = useState(null);
-
-  if (filtersKey !== prevFiltersKey) {
-    setPrevFiltersKey(filtersKey);
-    setCurrentPage(1);
-  }
-
   useEffect(() => {
     let isActual = true;
-    let needsRefetch = false;
 
     const fetchQuestions = async () => {
       setIsLoading(true);
@@ -34,7 +23,7 @@ export const useQuestions = (filters, debounceSearch) => {
 
       try {
         const data = await getQuestions(
-          currentPage,
+          page,
           PAGE_SIZE,
           buildQuestionParams({ spec, skills, complexity, rate }, debounceSearch)
         );
@@ -45,11 +34,10 @@ export const useQuestions = (filters, debounceSearch) => {
 
         setTotalPages(newTotalPages);
 
-        const correctedPage = clampPage(currentPage, newTotalPages);
+        const correctedPage = clampPage(page, newTotalPages);
 
-        if (correctedPage !== currentPage) {
-          needsRefetch = true;
-          setCurrentPage(correctedPage);
+        if (correctedPage !== page) {
+          setPage(correctedPage);
           return;
         }
 
@@ -61,7 +49,7 @@ export const useQuestions = (filters, debounceSearch) => {
           setQuestions([]);
         }
       } finally {
-        if (isActual && !needsRefetch) {
+        if (isActual) {
           setIsLoading(false);
         }
       }
@@ -72,24 +60,23 @@ export const useQuestions = (filters, debounceSearch) => {
     return () => {
       isActual = false;
     };
-  }, [currentPage, spec, skills, complexity, rate, debounceSearch, retryCount]);
+  }, [page, spec, skills, complexity, rate, debounceSearch, retryCount, setPage]);
 
   const retry = () => {
     setRetryCount((prev) => prev + 1);
   };
 
-  const goToNextPage = () => setCurrentPage((prev) => getNextPage(prev, totalPages));
+  const goToNextPage = () => setPage(getNextPage(page, totalPages));
 
-  const goToPrevPage = () => setCurrentPage((prev) => getPrevPage(prev));
+  const goToPrevPage = () => setPage(getPrevPage(page));
 
-  const goToPage = (page) => setCurrentPage(clampPage(page, totalPages));
+  const goToPage = (nextPage) => setPage(clampPage(nextPage, totalPages));
 
   return {
     questions,
     isLoading,
     error,
     retry,
-    currentPage,
     totalPages,
     goToNextPage,
     goToPrevPage,
