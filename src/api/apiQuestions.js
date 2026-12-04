@@ -9,9 +9,6 @@ export const getQuestions = async (page = 1, limit = 10, filters = {}) => {
         page,
         limit,
         ...filters
-      },
-      paramsSerializer: {
-        indexes: null
       }
     });
 

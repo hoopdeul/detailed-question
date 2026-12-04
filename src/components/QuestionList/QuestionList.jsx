@@ -6,7 +6,7 @@ import Skeleton from '../Skeleton/Skeleton';
 import { useDebounce } from '../../helpers/useDebounce';
 import { useQuestions, PAGE_SIZE } from '../../helpers/useQuestions';
 
-const QuestionList = ({ filters }) => {
+const QuestionList = ({ filters, page, setPage }) => {
 
     const debounceSearch = useDebounce(filters.keywords, 1000);
 
@@ -15,12 +15,11 @@ const QuestionList = ({ filters }) => {
         isLoading,
         error,
         retry,
-        currentPage,
         totalPages,
         goToNextPage,
         goToPrevPage,
         goToPage
-    } = useQuestions(filters, debounceSearch);
+    } = useQuestions(filters, debounceSearch, page, setPage);
 
     return (
         <section className={styles.questionContainer}>
@@ -66,7 +65,7 @@ const QuestionList = ({ filters }) => {
             ) : !error && questions.length > 0 ? (
                 <Pagination
                     totalPages={totalPages}
-                    currentPage={currentPage}
+                    currentPage={page}
                     handleNextPage={goToNextPage}
                     handlePrevPage={goToPrevPage}
                     handlePageClick={goToPage}
