@@ -7,10 +7,11 @@ const QuestionItem = ({question}) => {
     const [isOpen, setIsOpen] = useState(false);
     return (
             <li 
-            onClick={() => setIsOpen(prev => !prev)}
             className={styles.questionItem}>
 
-                <div className={styles.questionContent}>
+                <div className={styles.questionContent}
+                    onClick={() => setIsOpen(prev => !prev)}
+                >
                     <p className={styles.questionTitle}>
                         {question.title}</p>
 

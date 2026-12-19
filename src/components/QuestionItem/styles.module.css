@@ -4,7 +4,6 @@
     border-radius: 8px;
     padding: 16px 24px;
     box-shadow: 0px 4px 10px 0px #6A63761A;
-    cursor: pointer;
 }
 
 .questionTitle {
@@ -37,6 +36,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    cursor: pointer;
 }
 
 .chevrone {
