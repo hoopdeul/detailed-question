@@ -18,3 +18,15 @@ export const getQuestions = async (page = 1, limit = 10, filters = {}) => {
     throw error;
   }
 };
+
+export const getQuestionById = async (id) => {
+  try {
+    const response = await axios.get(`${BASE_URL}questions/public-questions/${id}`, {
+      headers: { accept: "application/json" }
+    });
+    return response.data;
+  } catch (error) {
+    console.error("Ошибка получения вопроса:", error);
+    throw error;
+  }
+};

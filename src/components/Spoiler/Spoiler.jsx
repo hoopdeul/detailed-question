@@ -1,6 +1,7 @@
 
 import styles from './styles.module.css';
 import DOMPurify from 'dompurify';
+import { Link } from 'react-router';
 
 const Spoiler = ({ isOpen, question }) => {
 
@@ -57,12 +58,20 @@ const Spoiler = ({ isOpen, question }) => {
                 </p>
             </div>
 
-            <div
+            <div className={styles.answerText}
                 dangerouslySetInnerHTML={{
                     __html: cleanAnswer
                 }}
             />
-        </div>
+            <Link
+                to={`/questions/${question.id}`}
+                state={{question}}
+                className={styles.detailsLink}
+                onClick={(e) => e.stopPropagation()}
+            >
+                Подробнее →
+            </Link>
+    </div>
     );
 };
 
