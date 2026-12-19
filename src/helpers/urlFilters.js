@@ -49,7 +49,7 @@ export const serializeFilters = (filters) => {
     next.rate = filters.rate.join(",");
   }
   if (filters.keywords.trim().length > 0) {
-    next.titleOrDescription = filters.keywords.trim();
+    next.titleOrDescription = filters.keywords;
   }
 
   return next;

@@ -1,23 +1,10 @@
-
 import { useEffect, useState } from 'react';
 import { useParams, useLocation, Link, useNavigate } from 'react-router';
-import DOMPurify from 'dompurify';
 import { getQuestionById } from '../../api/apiQuestions';
 import Skeleton from '../../components/Skeleton/Skeleton';
 import styles from './styles.module.css';
 import image101 from '../../images/image101.png'
-
-const sanitize = (html) =>
-    DOMPurify.sanitize(html || '', {
-        ALLOWED_TAGS: [
-            'p', 'br', 'b', 'strong', 'i', 'em', 'u',
-            'span', 'ul', 'ol', 'li', 'pre', 'code',
-            'a', 'blockquote', 'h1', 'h2', 'h3', 'h4',
-            'hr', 'sub', 'sup',
-        ],
-        ALLOWED_ATTR: ['href', 'title'],
-        ALLOW_DATA_ATTR: false,
-    });
+import AnswerContent from '../AnswerContent/AnswerContent';
 
 const QuestionPage = () => {
     const { id } = useParams();
@@ -81,32 +68,30 @@ const QuestionPage = () => {
     if (!question) return null;
 
     return (
-        <div className={styles.question}>
+        <div className={styles.page}>
 
-            <button onClick={() => navigate(-1)} className={styles.back}>
+            <button onClick={() => navigate(-1)} className={styles.backButton}>
                 ← Назад к вопросам
             </button>
 
-            <div className={styles.questionss}>
+            <div className={styles.layout}>
 
                 {/* ОСНОВНАЯ ЧАСТЬ */}
-                <div className={styles.main}>
+                <div className={styles.content}>
 
-                    <div className={styles.titleContainer}>
+                    <div className={styles.questionCard}>
 
-                        <img className={styles.image} src={image101} alt='image'/>
+                        <img className={styles.questionImage} src={image101} alt='image'/>
 
-                        <div className={styles.titleCon}>
-                            <p className={styles.title}>
+                        <div className={styles.questionHeader}>
+                            <p className={styles.questionTitle}>
                                 {question.title}
                             </p>
 
                             {question.description && (
-                                <div
-                                    className={styles.description}
-                                    dangerouslySetInnerHTML={{
-                                        __html: sanitize(question.description)
-                                    }}
+                                <AnswerContent
+                                    html={question.description}
+                                    className={styles.questionDescription}
                                 />
                             )}
                         </div>
@@ -115,33 +100,18 @@ const QuestionPage = () => {
 
                     {/* КОРОТКИЙ ОТВЕТ */}
                     {question.shortAnswer && (
-                        <div className={styles.shortAnswerContainer}>
-
-                            <p className={styles.title}>Короткий ответ</p>
-
-                            <div
-                                className={styles.answerContent}
-                                dangerouslySetInnerHTML={{
-                                    __html: sanitize(question.shortAnswer)
-                                }}
-                            />
-
+                        <div className={styles.answerCard}>
+                            <p className={styles.sectionTitle}>Короткий ответ</p>
+                            <AnswerContent html={question.shortAnswer} />
                         </div>
                     )}
 
+
                     {/* РАЗВЁРНУТЫЙ ОТВЕТ */}
                     {question.longAnswer && (
-                        <section className={styles.shortAnswerContainer}>
-
-                            <p className={styles.title}>Развёрнутый ответ</p>
-
-                            <div
-                                className={styles.answerContent}
-                                dangerouslySetInnerHTML={{
-                                    __html: sanitize(question.longAnswer)
-                                }}
-                            />
-
+                        <section className={styles.answerCard}>
+                            <p className={styles.sectionTitle}>Развёрнутый ответ</p>
+                            <AnswerContent html={question.longAnswer} />
                         </section>
                     )}
 
@@ -150,38 +120,38 @@ const QuestionPage = () => {
                 {/* БОКОВАЯ ПАНЕЛЬ */}
                 <aside className={styles.sidebar}>
 
-                    <div className={styles.rateCont}>
-                        <p className={styles.detailsText}>Уровень</p>
-                        <div className={styles.details}>
+                    <div className={styles.sidebarSection}>
+                        <p className={styles.sidebarSectionTitle}>Уровень</p>
+                        <div className={styles.levelStats}>
                             <p>
                                 <span>Рейтинг:</span>
-                                <span className={styles.number}>
+                                <span className={styles.statBadge}>
                                     {question.rate}
                                 </span>
                             </p>
 
                             <p>
                                 <span>Сложность:</span>
-                                <span className={styles.number}>
+                                <span className={styles.statBadge}>
                                     {question.complexity}
                                 </span>
                             </p>
                         </div>
                     </div>
 
-                    <div className={styles.rateCont}>
-                    
-                        <p className={styles.detailsText}>Навыки</p>
+                    <div className={styles.sidebarSection}>
+
+                        <p className={styles.sidebarSectionTitle}>Навыки</p>
 
                         {Array.isArray(question.questionSkills) &&
                             question.questionSkills.length > 0 && (
 
-                            <div className={styles.keywords}>
+                            <div className={styles.tagList}>
 
                                 {question.questionSkills.map((k, index) => (
                                     <p
                                         key={index}
-                                        className={styles.button}
+                                        className={styles.skillTag}
                                     >
                                         {k.title}
                                     </p>
@@ -192,19 +162,19 @@ const QuestionPage = () => {
 
                     </div>
 
-                    <div className={styles.rateCont}>
-                    
-                        <p className={styles.detailsText}>Ключевые слова</p>
+                    <div className={styles.sidebarSection}>
+
+                        <p className={styles.sidebarSectionTitle}>Ключевые слова</p>
 
                         {Array.isArray(question.keywords) &&
                             question.keywords.length > 0 && (
 
-                            <div className={styles.keywords}>
+                            <div className={styles.tagList}>
 
                                 {question.keywords.map((k, index) => (
                                     <p
                                         key={index}
-                                        className={styles.keyword}
+                                        className={styles.keywordTag}
                                     >
                                         #{k}
                                     </p>
