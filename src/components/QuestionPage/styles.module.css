@@ -208,11 +208,14 @@
 
 .keyword {
     color: #6a0bff;
+
 }
 
 .keywords {
     display: flex;
-    gap: 14px
+    column-gap: 14px;
+    row-gap: 0px;
+    flex-wrap: wrap;
 }
 
 .button {
