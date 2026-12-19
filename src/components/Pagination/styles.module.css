@@ -35,7 +35,13 @@
     color: #ffffff;
 }
 
-.previousBtn:hover,
-.nextBtn:hover {
+.previousBtn:hover:not(:disabled),
+.nextBtn:hover:not(:disabled) {
     background-color: #e1ceff;
+}
+
+.previousBtn:disabled,
+.nextBtn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
 }

@@ -3,12 +3,9 @@ import styles from './styles.module.css';
 import QuestionItem from '../QuestionItem/QuestionItem';
 import Pagination from '../Pagination/Pagination';
 import Skeleton from '../Skeleton/Skeleton';
-import { useDebounce } from '../../helpers/useDebounce';
 import { useQuestions, PAGE_SIZE } from '../../helpers/useQuestions';
 
 const QuestionList = ({ filters, page, setPage }) => {
-
-    const debounceSearch = useDebounce(filters.keywords, 1000);
 
     const {
         questions,
@@ -19,7 +16,7 @@ const QuestionList = ({ filters, page, setPage }) => {
         goToNextPage,
         goToPrevPage,
         goToPage
-    } = useQuestions(filters, debounceSearch, page, setPage);
+    } = useQuestions(filters, filters.keywords, page, setPage);
 
     return (
         <section className={styles.questionContainer}>
